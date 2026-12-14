@@ -2,7 +2,7 @@
 
 Code, preprocessing scripts, configuration and per-seed result logs for the paper
 
-> M. N. Benkaci, T. Habbi, O. BenYahia, A. Messiaid, "VIGIL: Availability-Aware Semantic-Statistical Fusion and
+> A. Messiaid, S. Dhelim, M. N. Benkaci, T. Habbi, O. BenYahia, , "VIGIL: Availability-Aware Semantic-Statistical Fusion and
 > Cost-Sensitive Policy Control for Network Intrusion Detection," submitted to *IEEE Open Journal of the Computer Society*.
 
 Every number, table and figure in the paper is produced by this code. The exact outputs used in the paper are in
@@ -119,8 +119,8 @@ setting in which the γ=0 bandit is trained and evaluated), computed from `actio
 ## Citation
 
 ```bibtex
-@article{benkaci2026vigil,
-  author  = {Mohammed Nabil Benkaci and Tarek Habbi and Omar BenYahia and Abdesslam Messiaid},
+@article{messiaid2026vigil,
+  author  = { Abdessalam Messiaid and Sahraoui Dhelim and Mohammed Nabil Benkaci and Tarek Habbi and Omar BenYahia},
   title   = {{VIGIL}: Availability-Aware Semantic-Statistical Fusion and Cost-Sensitive Policy Control for Network Intrusion Detection},
   journal = {IEEE Open Journal of the Computer Society},
   note    = {Under review},
