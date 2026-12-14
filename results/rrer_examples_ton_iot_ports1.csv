@@ -1,0 +1,3 @@
+kind,class,rrer
+TLS normal,normal,[CORE] proto=tcp; conn_state=SHR | [SSL] ssl_version=TLSv12; ssl_cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256; ssl_resumed=F; ssl_established=F | [PORT] dst_port=443
+DNS query,ddos,[CORE] proto=udp; service=dns; conn_state=SF | [DNS] dns_query=mqtt-dashboard-lb-1160139393.eu-central-1.elb.amazonaws.com; dns_qclass=1; dns_qtype=1; dns_rcode=0; dns_AA=F; dns_RD=T; dns_RA=T; dns_rejected=F | [PORT] dst_port=53

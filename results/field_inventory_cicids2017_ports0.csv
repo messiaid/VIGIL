@@ -1,0 +1,93 @@
+field,role
+id,EXCLUDED (identifier / leakage)
+Flow ID,EXCLUDED (identifier / leakage)
+Src IP,EXCLUDED (identifier / leakage)
+Src Port,EXCLUDED (port ablation)
+Dst IP,EXCLUDED (identifier / leakage)
+Dst Port,EXCLUDED (port ablation)
+Protocol,x_stat + RRER
+Timestamp,EXCLUDED (identifier / leakage)
+Flow Duration,x_stat
+Total Fwd Packet,x_stat
+Total Bwd packets,x_stat
+Total Length of Fwd Packet,x_stat
+Total Length of Bwd Packet,x_stat
+Fwd Packet Length Max,x_stat
+Fwd Packet Length Min,x_stat
+Fwd Packet Length Mean,x_stat
+Fwd Packet Length Std,x_stat
+Bwd Packet Length Max,x_stat
+Bwd Packet Length Min,x_stat
+Bwd Packet Length Mean,x_stat
+Bwd Packet Length Std,x_stat
+Flow Bytes/s,x_stat
+Flow Packets/s,x_stat
+Flow IAT Mean,x_stat
+Flow IAT Std,x_stat
+Flow IAT Max,x_stat
+Flow IAT Min,x_stat
+Fwd IAT Total,x_stat
+Fwd IAT Mean,x_stat
+Fwd IAT Std,x_stat
+Fwd IAT Max,x_stat
+Fwd IAT Min,x_stat
+Bwd IAT Total,x_stat
+Bwd IAT Mean,x_stat
+Bwd IAT Std,x_stat
+Bwd IAT Max,x_stat
+Bwd IAT Min,x_stat
+Fwd PSH Flags,x_stat
+Bwd PSH Flags,x_stat
+Fwd URG Flags,x_stat
+Bwd URG Flags,x_stat
+Fwd RST Flags,x_stat
+Bwd RST Flags,x_stat
+Fwd Header Length,x_stat
+Bwd Header Length,x_stat
+Fwd Packets/s,x_stat
+Bwd Packets/s,x_stat
+Packet Length Min,x_stat
+Packet Length Max,x_stat
+Packet Length Mean,x_stat
+Packet Length Std,x_stat
+Packet Length Variance,x_stat
+FIN Flag Count,x_stat
+SYN Flag Count,x_stat
+RST Flag Count,x_stat
+PSH Flag Count,x_stat
+ACK Flag Count,x_stat
+URG Flag Count,x_stat
+CWR Flag Count,x_stat
+ECE Flag Count,x_stat
+Down/Up Ratio,x_stat
+Average Packet Size,x_stat
+Fwd Segment Size Avg,x_stat
+Bwd Segment Size Avg,x_stat
+Fwd Bytes/Bulk Avg,x_stat
+Fwd Packet/Bulk Avg,x_stat
+Fwd Bulk Rate Avg,x_stat
+Bwd Bytes/Bulk Avg,x_stat
+Bwd Packet/Bulk Avg,x_stat
+Bwd Bulk Rate Avg,x_stat
+Subflow Fwd Packets,x_stat
+Subflow Fwd Bytes,x_stat
+Subflow Bwd Packets,x_stat
+Subflow Bwd Bytes,x_stat
+FWD Init Win Bytes,x_stat
+Bwd Init Win Bytes,x_stat
+Fwd Act Data Pkts,x_stat
+Fwd Seg Size Min,x_stat
+Active Mean,x_stat
+Active Std,x_stat
+Active Max,x_stat
+Active Min,x_stat
+Idle Mean,x_stat
+Idle Std,x_stat
+Idle Max,x_stat
+Idle Min,x_stat
+ICMP Code,x_stat
+ICMP Type,x_stat
+Total TCP Flow Time,x_stat
+Label,LABEL
+Attempted Category,LABEL
+__day,LABEL

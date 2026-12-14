@@ -1,0 +1,45 @@
+field,role
+src_ip,EXCLUDED (identifier / leakage)
+src_port,x_stat
+dst_ip,EXCLUDED (identifier / leakage)
+dst_port,x_stat
+proto,x_stat + RRER
+service,x_stat + RRER
+duration,x_stat
+src_bytes,x_stat
+dst_bytes,x_stat
+conn_state,x_stat + RRER
+missed_bytes,x_stat
+src_pkts,x_stat
+src_ip_bytes,x_stat
+dst_pkts,x_stat
+dst_ip_bytes,x_stat
+dns_query,RRER
+dns_qclass,RRER
+dns_qtype,RRER
+dns_rcode,RRER
+dns_AA,RRER
+dns_RD,RRER
+dns_RA,RRER
+dns_rejected,RRER
+ssl_version,RRER
+ssl_cipher,RRER
+ssl_resumed,RRER
+ssl_established,RRER
+ssl_subject,RRER
+ssl_issuer,RRER
+http_trans_depth,unused
+http_method,RRER
+http_uri,RRER
+http_version,RRER
+http_request_body_len,x_stat
+http_response_body_len,x_stat
+http_status_code,RRER
+http_user_agent,RRER
+http_orig_mime_types,RRER
+http_resp_mime_types,RRER
+weird_name,RRER
+weird_addl,RRER
+weird_notice,RRER
+label,LABEL
+type,LABEL

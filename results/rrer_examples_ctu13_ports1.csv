@@ -1,0 +1,3 @@
+kind,class,rrer
+normal,normal,[FLOWMETA] Proto=tcp; Dir=  <?>; State=PA_A; sTos=0.0; dTos=0.0; Dport=443
+botnet,botnet,[FLOWMETA] Proto=udp; Dir=  <->; State=CON; sTos=0.0; dTos=0.0; Dport=53

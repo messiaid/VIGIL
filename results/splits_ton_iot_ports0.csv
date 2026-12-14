@@ -1,0 +1,12 @@
+type,test,train,val
+backdoor,150,700,150
+ddos,270,1255,269
+dos,150,700,150
+injection,448,2083,446
+mitm,150,700,150
+normal,539,2511,538
+password,344,1600,343
+ransomware,39,182,39
+scanning,150,700,150
+xss,198,917,196
+TOTAL,2438,11348,2431

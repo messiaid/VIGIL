@@ -1,0 +1,11 @@
+Label,test,train,val
+BENIGN,7147,33328,7140
+Bot,111,515,110
+Brute Force,150,700,150
+DDoS,429,1997,428
+DoS,773,3604,772
+Heartbleed,3,7,1
+Infiltration,309,1442,309
+PortScan,717,3340,715
+Web Attack,17,72,15
+TOTAL,9656,45005,9640

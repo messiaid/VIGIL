@@ -1,0 +1,17 @@
+field,role
+StartTime,EXCLUDED (identifier / leakage)
+Dur,x_stat
+Proto,RRER
+SrcAddr,EXCLUDED (identifier / leakage)
+Sport,x_stat
+Dir,RRER
+DstAddr,EXCLUDED (identifier / leakage)
+Dport,x_stat
+State,RRER
+sTos,RRER
+dTos,RRER
+TotPkts,x_stat
+TotBytes,x_stat
+SrcBytes,x_stat
+Label,LABEL
+__scn,LABEL

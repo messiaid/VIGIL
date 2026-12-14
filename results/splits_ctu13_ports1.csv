@@ -1,0 +1,4 @@
+row_0,test,train,val
+botnet,1000,24763,4371
+normal,1000,3894,688
+TOTAL,2000,28657,5059
