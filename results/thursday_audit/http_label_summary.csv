@@ -1,0 +1,9 @@
+family,n,distinct_uri,distinct_template
+BENIGN,46803,18436,12394
+OTHER-ATTACK,354,10,10
+WEB-BRUTEFORCE,7211,5,5
+WEB-BRUTEFORCE (attempted),100,14,14
+WEB-SQLI,14,6,2
+WEB-SQLI (attempted),10,8,8
+WEB-XSS,1794,898,7
+WEB-XSS (attempted),18,9,9

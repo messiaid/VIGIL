@@ -2,7 +2,7 @@
 
 Code, preprocessing scripts, configuration and per-seed result logs for the paper
 
-> A. Messiaid, S. Dhelim, M. N. Benkaci, T. Habbi, O. BenYahia, , "VIGIL: Availability-Aware Semantic-Statistical Fusion and
+> M. N. Benkaci, T. Habbi, O. BenYahia, A. Messiaid, "VIGIL: Availability-Aware Semantic-Statistical Fusion and
 > Cost-Sensitive Policy Control for Network Intrusion Detection," submitted to *IEEE Open Journal of the Computer Society*.
 
 Every number, table and figure in the paper is produced by this code. The exact outputs used in the paper are in
@@ -119,8 +119,8 @@ setting in which the γ=0 bandit is trained and evaluated), computed from `actio
 ## Citation
 
 ```bibtex
-@article{messiaid2026vigil,
-  author  = { Abdessalam Messiaid and Sahraoui Dhelim and Mohammed Nabil Benkaci and Tarek Habbi and Omar BenYahia},
+@article{benkaci2026vigil,
+  author  = {Mohammed Nabil Benkaci and Tarek Habbi and Omar BenYahia and Abdesslam Messiaid},
   title   = {{VIGIL}: Availability-Aware Semantic-Statistical Fusion and Cost-Sensitive Policy Control for Network Intrusion Detection},
   journal = {IEEE Open Journal of the Computer Society},
   note    = {Under review},
@@ -131,3 +131,20 @@ setting in which the γ=0 bandit is trained and evaluated), computed from `actio
 ## License
 
 Code: MIT (see `LICENSE`). The datasets are subject to the licenses of their original providers.
+
+## Round-2 analyses (review)
+`results/round2/` holds four analyses added during review, run with identical code, seeds, partitions and budgets on an AMD Ryzen 9 5900X + RTX 4090 workstation (`hardware_round2.txt`) using `notebooks/VIGIL_jupyterlab_gpu.ipynb`:
+
+| Stage | Command | Output | Paper |
+|---|---|---|---|
+| maskdrop | `run_experiments.py maskdrop --dataset ton_iot ...` | `mask_stress.csv` (A3-Concat-ModDrop) | Fig. 2, Sec. V-B |
+| fixedfpr | `run_experiments.py fixedfpr --dataset {cicids2017,ton_iot} ...` | `fixed_fpr.csv` | Sec. V-C |
+| cachehit | `run_experiments.py cachehit --dataset {ton_iot,cicids2017,ctu13} ...` | `cache_measured.csv` | Table 20 |
+| policy | `run_experiments.py policy ... --policy-out policy_v2.csv` | `policy_v2.csv`, `action_distribution_v2.csv` | Table 18 |
+
+## Request-level audit of the CICIDS2017 Thursday capture
+`notebooks/VIGIL_thursday_http_audit.ipynb` downloads `Thursday-WorkingHours.pcap` (8,302,500,180 bytes, SHA-256 in `results/thursday_audit/pcap_sha256.txt`), extracts every HTTP request (Zeek `http.log` fields plus the first 512 bytes of POST bodies) without external tools, labels each request with the corrected CICIDS2017 flow that has the same 4-tuple and contains its timestamp, and writes the audit report (`feasibility_report.txt`) used for Tables 7 and 9 of the paper.
+
+## Round-3 controls (review)
+Run with `notebooks/VIGIL_round3_experiments.ipynb` (code v8). Outputs in `results/round3/`:
+`ablation.csv` (semantic-branch removal, shuffled text, tuned LightGBM; Table 14), `dup_inflation.csv` (TON_IoT with/without duplicate removal), `text_diversity.csv` (normalized diversity, train-test overlap), `thursday_shortcut.csv` (`tools/thursday_shortcut.py`; Table 8), `policy_cic.csv` (decision layers on CICIDS2017 in time order), `policy_sens_*.csv` (Table 19), `policy_v2b.csv` (repeat of `policy_v2.csv` in the same environment; identical).

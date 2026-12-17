@@ -63,6 +63,7 @@ class SocEnv:
         self.win = [np.zeros(self.ev.h.shape[1], np.float32)] * self.ec.window_L
         self.log_cnt, self.alert_cnt, self.blocked = {}, {}, {}
         self.auto = []            # (event index, auto action) for suppressed events
+        self.comp = getattr(self, "comp", None) or {"static": 0.0, "overflow": 0.0, "avoided": 0.0, "collateral": 0.0}
         self._skip_suppressed()
         return self._state() if self.t < len(self.ep) else None
 
@@ -74,7 +75,12 @@ class SocEnv:
             h = self.ev.host[i]
             if self.blocked.get(h, 0) > 0:
                 self.blocked[h] -= 1
-                self.r_auto += self.ec.avoided_damage if self.ev.y[i] == 1 else -self.ec.collateral
+                if self.ev.y[i] == 1:
+                    self.r_auto += self.ec.avoided_damage
+                    self.comp["avoided"] += self.ec.avoided_damage
+                else:
+                    self.r_auto -= self.ec.collateral
+                    self.comp["collateral"] -= self.ec.collateral
                 self.auto.append((i, A_BLOCK))
                 self.t += 1
             else:
@@ -95,11 +101,13 @@ class SocEnv:
         i = self.ep[self.t]
         y = int(self.ev.y[i])
         r = static_reward(y, u, self.rc)
+        self.comp["static"] += r
         if self.seq:
             h = self.ev.host[i]
             if u == A_ALERT:
                 if self.q >= 1.0:
                     r -= self.ec.overflow_penalty
+                    self.comp["overflow"] -= self.ec.overflow_penalty
                 self.alert_cnt[h] = self.alert_cnt.get(h, 0) + 1
             if u == A_LOG:
                 self.log_cnt[h] = self.log_cnt.get(h, 0) + 1
@@ -133,6 +141,7 @@ def run_fixed_actions(env: SocEnv, actions_by_event: np.ndarray):
 def evaluate(env: SocEnv, act_fn):
     """Greedy evaluation over all episodes in order. act_fn(state, event_idx) -> action."""
     decided, total_r = [], 0.0
+    env.comp = {"static": 0.0, "overflow": 0.0, "avoided": 0.0, "collateral": 0.0}
     for e in range(len(env.episodes)):
         s = env.reset(e)
         cur = env.ep[env.t] if s is not None else None
@@ -145,6 +154,7 @@ def evaluate(env: SocEnv, act_fn):
         decided += env.auto
     idx = np.array([d[0] for d in decided])
     acts = np.array([d[1] for d in decided])
+    evaluate.last_components = {k: -v for k, v in env.comp.items()}   # cost components (sum = op cost)
     return idx, acts, -total_r          # operational cost = negative return
 
 

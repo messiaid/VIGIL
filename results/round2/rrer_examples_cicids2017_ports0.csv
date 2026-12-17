@@ -1,0 +1,4 @@
+kind,class,rrer
+BENIGN,BENIGN,[FLOWMETA] proto=UDP; flags=none; duration=long; fwd_volume=small
+Bot,Bot,"[FLOWMETA] proto=TCP; flags=FIN,SYN,PSH,ACK; duration=short; fwd_volume=small"
+PortScan,PortScan,"[FLOWMETA] proto=TCP; flags=SYN,RST,ACK; duration=instant; fwd_volume=empty"

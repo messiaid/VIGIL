@@ -143,7 +143,7 @@ def _subsample(df: pd.DataFrame, classes: pd.Series, frac, min_per_class, name):
 
 # ------------------------------------------------------------------ TON_IoT
 def load_ton_iot(path: str, ablate_ports: bool, split_mode="chrono", seed=0,
-                 stat_include_categorical=True, sample_frac=None, min_per_class=1000) -> Dataset:
+                 stat_include_categorical=True, sample_frac=None, min_per_class=1000, dedup=True) -> Dataset:
     """Official UNSW TON_IoT `Train_Test_Network.csv` (Zeek-derived)."""
     df = pd.read_csv(path, low_memory=False, encoding="utf-8-sig")     # file starts with a BOM
     df.columns = [c.strip().lstrip("\ufeff") for c in df.columns]
@@ -159,8 +159,15 @@ def load_ton_iot(path: str, ablate_ports: bool, split_mode="chrono", seed=0,
             split_mode = "stratified"
         content = [c for c in df.columns if c not in ("ts", "src_ip", "dst_ip", "src_port", "dst_port")]
         n0 = len(df)
-        df = df.drop_duplicates(subset=content).reset_index(drop=True)
-        print(f"[ton_iot] no 'ts' column: removed {n0 - len(df)} duplicate records; split = stratified per class")
+        n_literal = int(df.duplicated().sum())          # identical in EVERY column, incl. addresses and ports
+        n_content = int(df.duplicated(subset=content).sum())
+        print(f"[ton_iot] duplicates: literal (all columns) = {n_literal} ({n_literal/n0:.1%}); "
+              f"ignoring addresses/ports = {n_content} ({n_content/n0:.1%}) of {n0}")
+        if dedup:
+            df = df.drop_duplicates(subset=content).reset_index(drop=True)
+            print(f"[ton_iot] no 'ts' column: removed {n0 - len(df)} duplicate records; split = stratified per class")
+        else:
+            print("[ton_iot] dedup DISABLED (duplicate-inflation experiment only)")
     df, _ = _subsample(df, df["type"].astype(str).str.strip().str.lower(), sample_frac, min_per_class, "ton_iot")
     y = df["label"].astype(int).values
     y_class = df["type"].astype(str).str.strip().str.lower()

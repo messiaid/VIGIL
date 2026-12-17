@@ -1,0 +1,44 @@
+==== س1: هل النص موجود؟ (لكل صنف)
+BENIGN                       طلبات=  46803 | فيها معاملات= 28.6% | POST بجسم= 34.5% | روابط مختلفة= 18436 | قوالب=12394
+OTHER-ATTACK                 طلبات=    354 | فيها معاملات=  0.0% | POST بجسم=  4.5% | روابط مختلفة=    10 | قوالب=   10
+WEB-BRUTEFORCE               طلبات=   7211 | فيها معاملات=  0.0% | POST بجسم= 24.7% | روابط مختلفة=     5 | قوالب=    5
+WEB-BRUTEFORCE (attempted)   طلبات=    100 | فيها معاملات=  0.0% | POST بجسم= 40.0% | روابط مختلفة=    14 | قوالب=   14
+WEB-SQLI                     طلبات=     14 | فيها معاملات= 92.9% | POST بجسم=  0.0% | روابط مختلفة=     6 | قوالب=    2
+WEB-SQLI (attempted)         طلبات=     10 | فيها معاملات=  0.0% | POST بجسم= 20.0% | روابط مختلفة=     8 | قوالب=    8
+WEB-XSS                      طلبات=   1794 | فيها معاملات= 49.8% | POST بجسم=  0.1% | روابط مختلفة=   898 | قوالب=    7
+WEB-XSS (attempted)          طلبات=     18 | فيها معاملات=  0.0% | POST بجسم= 11.1% | روابط مختلفة=     9 | قوالب=    9
+
+==== س2: هل توجد حركة عادية إلى نفس الخادم ونفس المسارات؟
+طلبات عادية كلها: 46803 | إلى خادم الويب 192.168.10.50:80: 65 | على نفس مسارات الهجمات: 105
+أكثر المسارات العادية على خادم الويب: {'/dv/': 26, '/dv/login.php': 26, '/dv/dvwa/images/login_logo.png': 3, '/': 2, '/icons/ubuntu-logo.png': 2, '/dv/dvwa/css/login.css': 2, '/favicon.ico': 2, '/dv': 1}
+
+==== س3: هل الهجمات متنوعة؟ (أكثر 5 روابط تكراراً لكل صنف، مقتطعة)
+-- WEB-BRUTEFORCE: 7211 طلب، 1787 نص مختلف، أكثر نص يتكرر = 50.4%
+    3635  /dv/login.php 
+    1783  /dv/vulnerabilities/xss_r/ 
+       5  /favicon.ico 
+       3  /dv/dvwa/css/login.css 
+       3  /dv/dvwa/images/login_logo.png 
+-- WEB-SQLI: 14 طلب، 6 نص مختلف، أكثر نص يتكرر = 21.4%
+       3  /dv/vulnerabilities/sqli/?id=1'&Submit=Submit 
+       3  /dv/vulnerabilities/sqli/?id=1' and 1=1 union select null, table_name from information_schema.tables#&Submit=Submit 
+       3  /dv/vulnerabilities/sqli/?id=1' and 1=1 union select user, password from users#&Submit=Submit 
+       2  /dv/vulnerabilities/sqli/?id=1' and 1=1#&Submit=Submit 
+       2  /dv/vulnerabilities/sqli/?id=1' and 1=1 union select database(), user()#&Submit=Submit 
+-- WEB-XSS: 1794 طلب، 899 نص مختلف، أكثر نص يتكرر = 49.8%
+     894  /dv/vulnerabilities/xss_r/ 
+       2  /favicon.ico 
+       2  /dv/vulnerabilities/xss_r/?name= 
+       1  /dv/login.php 
+       1  /dv/dvwa/css/login.css 
+
+==== س4: خطوط أساس بسيطة (هل المهمة تافهة؟)
+اختصار: الوجهة = خادم الويب                   precision=0.960 recall=1.000 F1=0.980 FP=377
+اختصار: المسار يبدأ بـ /dvwa                  precision=0.000 recall=0.000 F1=0.000 FP=1
+اختصار: User-Agent الخاص بالمهاجم             precision=0.985 recall=1.000 F1=0.993 FP=135
+regex للحقن وXSS (على النص)                   precision=0.813 recall=0.099 F1=0.177 FP=206
+   regex recall على WEB-BRUTEFORCE: 0.0%
+   regex recall على WEB-SQLI: 57.1%
+   regex recall على WEB-XSS: 49.5%
+
+نقاء المسار (1.0 = المسار وحده يحدد الوسم تماماً): 0.998
